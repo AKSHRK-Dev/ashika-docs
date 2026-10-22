@@ -45,7 +45,9 @@
 <tr><td>CNAME</td><td>その下の名前だけ（例: <code>www.myserver.4l.vc</code>）</td><td><code>example.github.io</code></td></tr>
 <tr><td>A</td><td>その下の名前だけ</td><td><code>203.0.113.10</code></td></tr>
 <tr><td>AAAA</td><td>その下の名前だけ</td><td><code>2001:db8::10</code></td></tr>
+<tr><td>SRV</td><td><code>_サービス._プロトコル</code> の形（例: <code>_minecraft._tcp</code>）</td><td><code>0 5 25565 @</code></td></tr>
 </tbody></table></div>
+<p>SRV の値は「優先度 重み ポート 宛先」の順に、空白で区切って入れます。宛先に <code>@</code> と書くと、そのサブドメイン自身（<code>myserver.4l.vc</code>）になります。Minecraft（Java版）の <code>_minecraft._tcp</code> はサブドメインを作ったときに自動で作られるので、ふつうは足さなくて構いません（ほかのポートや別のサービスに向けたいときに使います）。</p>
 <p>サブドメインそのもの（<code>myserver.4l.vc</code>）の A レコードは、サーバーにつなぐために使っているので変えられません。1 つのサブドメインにつき 20 件まで足せます。</p>
 <p>「サブドメイン」のタブで、サブドメインの「DNS レコード」を押すと、足したり消したりできます。API からも操作できます（<a href="/api/reference/#subdomains">サブドメイン</a>）。</p>
 

@@ -346,11 +346,11 @@ ENDPOINTS = [
                 "method": "POST",
                 "path": "/servers/{id}/subdomains/{name}/records",
                 "title": "DNS レコードを足す",
-                "desc": "TXT・CNAME・A・AAAA を足します（201）。サブドメインそのもの（name を省略）には TXT だけ付けられます。CNAME・A・AAAA は、その下の名前（www など）に付けます。1つのサブドメインにつき 20 件まで。",
+                "desc": "TXT・CNAME・A・AAAA・SRV を足します（201）。サブドメインそのもの（name を省略）には TXT だけ付けられます。CNAME・A・AAAA は、その下の名前（www など）に付けます。SRV は name を「_サービス._プロトコル」（例: _minecraft._tcp）に、content を「優先度 重み ポート 宛先」（宛先の @ はサブドメイン自身）にします。1つのサブドメインにつき 20 件まで。",
                 "params": [
                     ID_PARAM,
                     SUB_PARAM,
-                    ("type", "本文", "TXT・CNAME・A・AAAA のどれか。"),
+                    ("type", "本文", "TXT・CNAME・A・AAAA・SRV のどれか。"),
                     ("name", "本文", "サブドメインから見た名前（_acme-challenge、www など）。省略するとサブドメインそのもの。"),
                     ("content", "本文", "値。"),
                 ],
