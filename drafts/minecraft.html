@@ -1,0 +1,56 @@
+<!-- title: Minecraft サーバー -->
+<!-- description: ASHIKA Network の Minecraft（Java 版）サーバーの使い方。サーバーの種類・バージョン・ビルドの切り替え、つなぎ方、SSD とポートの追加。 -->
+<!--
+  下書き（公開前）。公開するときは pages/minecraft/index.html に移し、build.py の NAV に
+  ("Minecraft", [("/minecraft/", "Minecraft サーバー")]) を足してから python3 build.py。
+-->
+<h1>Minecraft サーバー</h1>
+<p class="lead">Minecraft（<strong>Java 版</strong>）のサーバーを、パネルから用意できます。サーバーの種類（Paper・Fabric・Forge など）とバージョンは、作ったあとでもパネルからいつでも切り替えられます。現在は試験的な提供です。</p>
+
+<h2 id="start">はじめ方</h2>
+<ol>
+  <li>お客様パネルの「サーバー購入」で、<strong>Minecraft サーバー</strong>のプランを選んで購入します。</li>
+  <li>サーバーを開き、<strong>「バージョン」</strong>のタブで、遊びたい種類とバージョンを選んで「切り替える」を押します（はじめは Paper の最新版が入っています）。</li>
+  <li>コンソールで「起動」を押します。初めての起動では EULA（Minecraft の利用規約）への同意を聞かれるので、画面の案内に沿って同意してください。</li>
+</ol>
+
+<h2 id="versions">種類・バージョン・ビルドの切り替え</h2>
+<p>「バージョン」のタブで、<strong>種類 → バージョン → ビルド</strong>の順に選びます。一覧は、多くのサーバー管理ツールが使っている MCJars（mcjars.app）から取っています。</p>
+<div class="table"><table>
+<thead><tr><th>分類</th><th>選べる種類</th></tr></thead>
+<tbody>
+<tr><td>おすすめ</td><td>Vanilla・Paper・Fabric・Forge・NeoForge・Velocity</td></tr>
+<tr><td>定番</td><td>Purpur・Pufferfish・Folia・Sponge・Spigot・BungeeCord・Waterfall</td></tr>
+<tr><td>試験的</td><td>Quilt</td></tr>
+<tr><td>そのほか</td><td>Mohist・Arclight・Leaf・Canvas・DivineMC・Legacy Fabric など</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong>サーバーを停止してから</strong>切り替えてください。動いている間は切り替えられません。</li>
+  <li>ワールドと設定ファイルはそのまま残ります。もとの <code>server.jar</code> は <code>server.jar.old</code> として残します。</li>
+  <li>必要な Java（8〜25）は、バージョンに合わせて自動で切り替わります。</li>
+  <li>Forge・NeoForge などは、切り替えのときに <code>libraries</code> フォルダを作り直します。</li>
+  <li>新しいバージョンで開いたワールドは、古いバージョンに戻すと壊れることがあります。切り替える前に<strong>バックアップ</strong>を取っておくと安心です。</li>
+  <li>スナップショット・プレリリースは、「スナップショット・プレリリースも表示する」にチェックを入れると選べます。</li>
+</ul>
+
+<h2 id="connect">つなぎ方</h2>
+<div class="table"><table>
+<thead><tr><th>方法</th><th>接続先</th></tr></thead>
+<tbody>
+<tr><td>そのまま</td><td>パネルのネットワークに出ているアドレスとポート（例: <code>node2.ashikanw.com:7001</code>）</td></tr>
+<tr><td>サブドメイン（おすすめ）</td><td><code>myserver.4l.vc</code>（ポートは要りません）</td></tr>
+</tbody></table></div>
+<p>サブドメインを作ると、Minecraft 用の SRV レコードが自動で作られるので、ポートを付けずにつながります（<a href="/subdomains/">4l.vc のサブドメイン</a>）。</p>
+
+<h2 id="addons">SSD とポートの追加</h2>
+<ul>
+  <li>「アップグレード」のタブから、<strong>SSD を 10 GB ずつ</strong>（最大 +100 GB）、<strong>ポートを 1 つずつ</strong>追加できます。</li>
+  <li>追加したときは、今の期限までの日割りを払います。そのあとは延長のたびに、プランと一緒に払います。</li>
+  <li>Minecraft のプランでは、CPU とメモリの追加はできません。もっと必要なときは、上のプランをお選びください。</li>
+</ul>
+
+<h2 id="notes">ご注意</h2>
+<ul>
+  <li>対応しているのは <strong>Java 版</strong>だけです。統合版（Bedrock）には、今は対応していません。</li>
+  <li>試験的な提供のため、内容は予告なく変わることがあります。</li>
+</ul>
