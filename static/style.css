@@ -165,3 +165,6 @@ table.list td:last-child { min-width: 9em; }
   .anchor { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Cloudflare の表示（フッター）。画像は手を加えずにそのまま出す */
+.foot img.cf { display: inline-block; width: auto; height: 48px; vertical-align: middle; }

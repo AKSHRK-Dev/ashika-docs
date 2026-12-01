@@ -561,6 +561,7 @@ def layout(url, title, description, body, toc):
   {toc_html}
 </div>
 <footer class="foot">
+  <p><img class="cf" src="/cloudflare-protected.jpg" alt="Protected and accelerated by Cloudflare services" width="828" height="271" loading="lazy"></p>
   <p>© 2026 ASHIKA Network ・ Developed by <a href="https://group.ashikanw.com/">ASHIKA Group</a></p>
   <p><a href="https://www.ashikanw.com/">ASHIKA Network</a> ・ <a href="https://www.ashikanw.com/terms">利用規約</a> ・ <a href="https://www.ashikanw.com/privacy">プライバシーポリシー</a></p>
 </footer>
