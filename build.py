@@ -22,6 +22,7 @@ NAV = [
     ("API", [("/api/", "API の使い方"), ("/api/reference/", "API リファレンス"), ("/api/examples/", "使い方の例")]),
     ("ファイル", [("/sftp/", "SFTP でつなぐ")]),
     ("つなぎ方", [("/ports/", "ポート"), ("/subdomains/", "4l.vc のサブドメイン"), ("/domains/", "独自ドメイン")]),
+    ("ASHIKA ID", [("/id/", "ASHIKA ID でログイン"), ("/id/verified-organizations/", "組織の認証")]),
 ]
 
 LINKS = [

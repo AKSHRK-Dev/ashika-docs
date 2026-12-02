@@ -1,0 +1,154 @@
+<!-- title: ASHIKA ID でログイン -->
+<!-- description: あなたのサイトやアプリに「ASHIKA ID でログイン」を付ける方法。OpenID Connect の設定、scope と渡す情報、リフレッシュトークン、ログアウト、例。 -->
+<h1>ASHIKA ID でログイン</h1>
+<p class="lead">あなたのサイトやアプリに「ASHIKA ID でログイン」を付けられます。標準の <strong>OpenID Connect</strong> なので、多くのライブラリは Issuer・クライアント ID・シークレットを入れるだけで使えます。無料です。</p>
+
+<h2 id="start">始め方</h2>
+<ol>
+  <li><a href="https://admin.ashikanw.com">開発者コンソール（admin.ashikanw.com）</a> に ASHIKA ID でログインします。<strong>2段階認証（認証アプリかパスキー）が必要です。</strong>設定していない場合は、先に <a href="https://id.ashikanw.com/account/two-factor">ASHIKA ID の設定</a> で設定してください。</li>
+  <li>組織を作ります（個人の方も「自分だけの組織」を作ります）。</li>
+  <li>組織の中でアプリを作り、種類とログイン後の戻り先を入れます。</li>
+  <li>サーバーのあるサイトなら、クライアントシークレットを作ります。<strong>値は作ったときに1回だけ表示されます。</strong></li>
+  <li>クライアント ID・シークレット・Issuer を、お使いのライブラリに設定します。</li>
+</ol>
+
+<h2 id="settings">設定に入れる値</h2>
+<div class="table"><table>
+<thead><tr><th>項目</th><th>値</th></tr></thead>
+<tbody>
+<tr><td>Issuer</td><td><code>https://id.ashikanw.com</code></td></tr>
+<tr><td>設定の URL（discovery）</td><td><code>https://id.ashikanw.com/.well-known/openid-configuration</code></td></tr>
+<tr><td>認可</td><td><code>https://id.ashikanw.com/oauth/authorize</code></td></tr>
+<tr><td>トークン</td><td><code>https://id.ashikanw.com/oauth/token</code></td></tr>
+<tr><td>ユーザー情報</td><td><code>https://id.ashikanw.com/oauth/userinfo</code></td></tr>
+<tr><td>公開鍵（JWKS）</td><td><code>https://id.ashikanw.com/oauth/jwks</code></td></tr>
+<tr><td>取り消し</td><td><code>https://id.ashikanw.com/oauth/revoke</code></td></tr>
+<tr><td>ログアウト</td><td><code>https://id.ashikanw.com/oauth/logout</code></td></tr>
+</tbody></table></div>
+<ul>
+  <li>方式は認可コード方式だけです。<strong>PKCE（S256）は、どのアプリでも必須です。</strong></li>
+  <li>ID トークンの署名は <strong>ES256</strong> です。</li>
+  <li>シークレットは Basic 認証（<code>client_secret_basic</code>）でも本文（<code>client_secret_post</code>）でも送れます。</li>
+</ul>
+
+<h2 id="kinds">アプリの種類</h2>
+<div class="table"><table>
+<thead><tr><th>種類</th><th>シークレット</th><th>戻り先に使えるもの</th></tr></thead>
+<tbody>
+<tr><td>サーバーのあるサイト</td><td>使う</td><td><code>https://</code>、開発用の <code>http://localhost</code></td></tr>
+<tr><td>ブラウザだけで動くサイト</td><td>使わない（PKCE だけ）</td><td><code>https://</code>、開発用の <code>http://localhost</code></td></tr>
+<tr><td>スマホ・PC のアプリ</td><td>使わない（PKCE だけ）</td><td>上の2つと、<code>com.example.app:/callback</code> のような独自スキーム</td></tr>
+</tbody></table></div>
+<ul>
+  <li>戻り先は、登録したものと<strong>完全に一致</strong>したときだけ使えます。ワイルドカード（<code>*</code>）や <code>#</code> は使えません。</li>
+  <li>開発用の <code>http://localhost</code>・<code>127.0.0.1</code>・<code>[::1]</code> はポートも含めて登録してください。</li>
+</ul>
+
+<h2 id="scopes">scope と渡す情報</h2>
+<div class="table"><table>
+<thead><tr><th>scope</th><th>渡すもの</th></tr></thead>
+<tbody>
+<tr><td><code>openid</code></td><td>ID トークン。<code>sub</code>（利用者の番号）・<code>auth_time</code>・<code>nonce</code></td></tr>
+<tr><td><code>profile</code></td><td><code>name</code>（表示名）</td></tr>
+<tr><td><code>email</code></td><td><code>email</code>・<code>email_verified</code>（いつも <code>true</code>。登録のときに確認済み）</td></tr>
+<tr><td><code>offline_access</code></td><td>リフレッシュトークン（コンソールでオンにしたアプリだけ）</td></tr>
+</tbody></table></div>
+<ul>
+  <li><strong><code>sub</code> はアプリごとに違う番号です。</strong>同じ人でも、アプリが違えば別の番号になります（同じ組織のアプリ同士でも別です）。利用者を見分けるときは <code>sub</code> を使い、メールアドレスは使わないでください（変わることがあります）。</li>
+  <li>初めてログインするとき、利用者には同意画面が出ます。あとで新しい scope を求めると、もう一度出ます。<code>prompt=consent</code> を付けると、いつでも出せます。</li>
+  <li><code>prompt=none</code> を付けると画面を出さずに確かめ、ログインしていなければ <code>login_required</code>、同意がなければ <code>consent_required</code> を返します。</li>
+</ul>
+
+<h2 id="refresh">リフレッシュトークン</h2>
+<ul>
+  <li>コンソールのアプリの画面でオンにし、使わないまま切れるまでの日数（7〜90日）を選びます。</li>
+  <li><code>offline_access</code> を求めたときに出します。<strong>使うたびに新しいものに入れ替わります。</strong>古いものをもう一度使うと、盗まれた疑いがあるので、そのログインのリフレッシュトークンはまとめて使えなくなります。</li>
+  <li>最初に出してから1年で切れます。利用者がパスワードを変えたとき、連携を解除したときも使えなくなります。</li>
+</ul>
+
+<h2 id="logout">ログアウト</h2>
+<p>利用者を ASHIKA ID からもログアウトさせたいときは、次の URL へ移してください。ASHIKA ID の画面で確認したあと、ログアウトして戻り先へ返します。戻り先はコンソールの「ログアウト後の戻り先」に登録したものだけです。</p>
+```text
+https://id.ashikanw.com/oauth/logout?client_id=クライアントID&post_logout_redirect_uri=戻り先&state=任意の値
+```
+
+<h2 id="examples">例</h2>
+<h3 id="authjs">Auth.js（NextAuth）</h3>
+<p>コンソールの戻り先には <code>https://あなたのサイト/api/auth/callback/ashika</code> を登録します。</p>
+```ts
+// auth.ts
+import NextAuth from 'next-auth';
+
+export const { handlers, auth, signIn, signOut } = NextAuth({
+  providers: [
+    {
+      id: 'ashika',
+      name: 'ASHIKA ID',
+      type: 'oidc',
+      issuer: 'https://id.ashikanw.com',
+      clientId: process.env.ASHIKA_CLIENT_ID,
+      clientSecret: process.env.ASHIKA_CLIENT_SECRET,
+      authorization: { params: { scope: 'openid profile email' } },
+      checks: ['pkce', 'state', 'nonce'],
+    },
+  ],
+});
+```
+
+<h3 id="openid-client">openid-client（Node.js）</h3>
+```js
+import * as client from 'openid-client';
+
+const config = await client.discovery(new URL('https://id.ashikanw.com'), process.env.ASHIKA_CLIENT_ID, process.env.ASHIKA_CLIENT_SECRET);
+
+// ログインの開始：verifier・state・nonce はセッションに預けておく
+const verifier = client.randomPKCECodeVerifier();
+const state = client.randomState();
+const nonce = client.randomNonce();
+const url = client.buildAuthorizationUrl(config, {
+  redirect_uri: 'https://example.com/auth/callback',
+  scope: 'openid profile email',
+  code_challenge: await client.calculatePKCECodeChallenge(verifier),
+  code_challenge_method: 'S256',
+  state,
+  nonce,
+});
+
+// 戻ってきたところ
+const tokens = await client.authorizationCodeGrant(config, currentUrl, { pkceCodeVerifier: verifier, expectedState: state, expectedNonce: nonce });
+const { sub, name, email } = tokens.claims();
+```
+
+<h3 id="curl">そのまま HTTP で</h3>
+```bash
+curl -X POST https://id.ashikanw.com/oauth/token \
+  -u "$CLIENT_ID:$CLIENT_SECRET" \
+  -d grant_type=authorization_code \
+  -d code="$CODE" \
+  -d redirect_uri=https://example.com/auth/callback \
+  -d code_verifier="$VERIFIER"
+
+curl https://id.ashikanw.com/oauth/userinfo -H "Authorization: Bearer $ACCESS_TOKEN"
+```
+
+<h2 id="secrets">シークレットの扱い</h2>
+<ul>
+  <li>シークレットには期限（6か月・1年・2年）があります。期限の30日前と7日前に、組織の所有者と管理者へメールで知らせます。</li>
+  <li>入れ替えるときは、新しいシークレットを作って設定を変えてから、古いものを削除してください。1つのアプリに10個まで持てます。</li>
+  <li>漏れたかもしれないときは、すぐに削除してください。削除したシークレットはその場で使えなくなります。</li>
+</ul>
+
+<h2 id="errors">返ってくるエラー</h2>
+<div class="table"><table>
+<thead><tr><th>エラー</th><th>意味</th></tr></thead>
+<tbody>
+<tr><td><code>access_denied</code></td><td>利用者が同意画面で「キャンセル」を押した</td></tr>
+<tr><td><code>login_required</code> / <code>consent_required</code></td><td><code>prompt=none</code> のとき、ログインか同意が必要</td></tr>
+<tr><td><code>invalid_request</code></td><td>PKCE（S256）が無いなど、求めの形が違う</td></tr>
+<tr><td><code>invalid_client</code></td><td>クライアント ID かシークレットが違う、シークレットの期限切れ、アプリか組織が止められている</td></tr>
+<tr><td><code>invalid_grant</code></td><td>コードの使い回し・期限切れ（60秒）、戻り先や code_verifier の違い、使えなくなったリフレッシュトークン</td></tr>
+</tbody></table></div>
+<p>戻り先が登録と違うときは、アプリへは戻さず、ASHIKA ID の画面で止めます。</p>
+
+<h2 id="verify">組織の認証</h2>
+<p>同意画面では、組織名の横に認証のマークが出るか、「認証されていない組織です」と出ます。認証の受け方は <a href="/id/verified-organizations/">組織の認証</a> をご覧ください。</p>
